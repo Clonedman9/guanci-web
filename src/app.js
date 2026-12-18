@@ -196,7 +196,7 @@ function guide(){
     '<h3>内容与记录</h3><p>本版收录 '+entries.length+' 个维度词，分为 '+groups.length+' 个主题。释义按例句里的意思编写，例句和题目为教学创作。分类便于学习，实际用法可以跨类。</p>'+
     '<p>词典和练习完全离线。搜索根据内置问法、关键词和常见句式推荐候选词。长句可以拆开来查。记录只保存在当前浏览器本地，清除浏览器数据后会丢失。</p>'+
     button('sources','编写参考 · '+sources.length+' 份资料'+icon('right'),'link')+
-    '<p class="edition">观词 1.0 · 标题字采用 Noto Serif CJK SC</p></article>'
+    '<p class="edition">观词 1.1 · 标题字采用 Noto Serif CJK SC</p></article>'
 }
 function sourcePage(){
   return subHeader('编写参考')+'<p class="intro">用于核对术语和辨析角度。点题名可查看参考范围，点击地址可在新标签页查阅原文。</p>'+

@@ -39,7 +39,7 @@ test('所有精确词条、收藏问法和多种口语可以查到',()=>{
     assert.ok(first.includes(t),q+' → '+first+' 没有 '+t)
   }
   assert.deepEqual(app.search('频率和周期').map(e=>e.term).slice(0,2),['频率','周期'])
-  assert.equal(app.search(' 时间与节奏 ').length,18)
+  assert.equal(app.search(' 时间与节奏 ').length,all.filter(e=>e.group==='时间与节奏').length)
   for (const q of ['','    ','？？','abc999','蓝莓泡芙','xyz怎么xyz']) assert.equal(app.search(q).length,0,q)
 })
 test('练习优先抽没练过的词，专题范围内不重复，每题的四个选项不变',()=>{
@@ -188,4 +188,19 @@ test('时间、数量、比例和日常计量的线索能共存，量词不误�
   }
   for(const q of ['花了两个小时','一个月去了两次','一个季度开几回会'])
     assert.ok(!s.search(q).map(e=>e.term).includes('数量'),q)
+})
+test('扩充后的经济、社会、逻辑、安全与文学维度词均可检索，且兼容旧存档结构',()=>{
+  const s=open({saved:['频率','时间'],history:['位置','频率'],stats:{频率:{count:2,wrong:true}},draft:null})
+  assert.deepEqual(s.state.saved,['频率','时间'])
+  assert.deepEqual(s.state.history,['位置','频率'])
+  assert.deepEqual(s.mistakes(),['频率'])
+  for(const [q,term] of Object.entries({
+    '卖多少钱':'价格','净赚多少钱':'利润','靠什么赚钱':'盈利模式','超过70分贝就报警':'阈值',
+    '最低不能低于多少':'下限','安不安全':'安全性','隐藏手机号':'隐私','老顾客介绍':'口碑',
+    '大家都在怎么议论':'舆论','归根结底是什么':'本质','客不客观':'客观性','合不合逻辑':'逻辑',
+    '文章站位高不高':'立意','借配角托出主角':'衬托','定性还是定量':'定性','健康状况':'健康状况'
+  })){
+    const hits=s.search(q).slice(0,5).map(e=>e.term)
+    assert.ok(hits.includes(term),q+' → '+hits+' 中缺少 '+term)
+  }
 })
